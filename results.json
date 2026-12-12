@@ -1,0 +1,62 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "cpus": 4,
+    "sqlite": "3.53.1",
+    "tantivy": "0.27.0",
+    "bm25s": "0.3.17",
+    "rank_bm25": "0.2.2",
+    "duckdb": "2.0.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "params": {
+    "docs": 100000,
+    "doc_len": 60,
+    "queries": 300,
+    "slow_queries": 20
+  },
+  "results": [
+    {
+      "method": "tantivy-py",
+      "index_s": 0.58,
+      "query_ms": 0.062,
+      "queries_timed": 300,
+      "check": "ok",
+      "note": ""
+    },
+    {
+      "method": "SQLite FTS5",
+      "index_s": 1.67,
+      "query_ms": 1.062,
+      "queries_timed": 300,
+      "check": "ok",
+      "note": ""
+    },
+    {
+      "method": "bm25s",
+      "index_s": 4.51,
+      "query_ms": 2.789,
+      "queries_timed": 300,
+      "check": "ok",
+      "note": ""
+    },
+    {
+      "method": "rank_bm25",
+      "index_s": 2.27,
+      "query_ms": 49.11,
+      "queries_timed": 20,
+      "check": "ok",
+      "note": "(20 queries)"
+    },
+    {
+      "method": "duckdb_fts",
+      "skipped": "INSTALL failed (IO Error: Failed to download extension \"fts\" at URL \"http://); curl https://extensions.duckdb.org/v2.0.1/linux_amd64/fts.duc"
+    },
+    {
+      "method": "duckdb_tantivy",
+      "skipped": "INSTALL failed (IO Error: Failed to download extension \"tantivy\" at URL \"htt); curl https://community-extensions.duckdb.org/v2.0.1/linux_amd"
+    }
+  ]
+}
